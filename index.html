@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>OfferPath — Home-Selling Offer Funnel</title>
+<meta name="description" content="OfferPath shows sellers an estimated value range and a live instant-offer vs. list-with-agent net-proceeds comparison before asking for contact details. A flagship product by Ayodeji Taiwo, Product Owner &amp; Product Manager | Design-Led, Dallas, TX.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav aria-label="OfferPath">
+  <div class="nav-in">
+    <a class="wordmark" href="#top" aria-label="OfferPath home">
+      <svg class="pathmark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.6" fill="#0071e3"/><path d="M6.5 11 C11 11 12 4.5 17.5 4.5" fill="none" stroke="#0071e3" stroke-width="2.2" stroke-linecap="round"/><path d="M6.5 11 C11 11 12 17.5 17.5 17.5" fill="none" stroke="#0a7d8c" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.2" cy="4.5" r="2" fill="#0071e3"/><circle cx="18.2" cy="17.5" r="2" fill="#0a7d8c"/></svg>
+      OfferPath
+    </a>
+    <div class="nav-links">
+      <a href="#funnel">Estimate funnel</a>
+      <a href="#agent">Agent view</a>
+      <a href="#analytics">Funnel analytics</a>
+      <a href="#story">Product story</a>
+      <a class="nav-cta" href="#funnel">Get my estimate</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="pill">Flagship #4 · Real-estate marketplace · Evolves Metrovestor</span>
+  <h1>Know what your home could fetch — <span class="accent">before anyone asks for your phone number.</span></h1>
+  <p>Most selling funnels gate the number behind a contact form, so sellers bounce and the leads that do arrive are low-intent. OfferPath flips the order: estimate first, an honest instant-offer vs. list-with-agent comparison second, contact details last — and only with consent.</p>
+  <div class="hero-meta">
+    <span class="meta-chip"><b>Value before contact</b> · 5-step funnel</span>
+    <span class="meta-chip"><b>Live net-proceeds math</b> · fees shown, not buried</span>
+    <span class="meta-chip"><b>Lead scoring</b> · agent view included</span>
+    <span class="meta-chip">Illustrative estimate model · sample comps</span>
+  </div>
+
+  <div class="principles">
+    <div class="card principle">
+      <p class="step-n">PRINCIPLE 1</p>
+      <h3>Give value before asking</h3>
+      <p>The estimate and both selling paths are fully visible with zero contact details. The ask comes after the seller has something worth trading for.</p>
+    </div>
+    <div class="card principle">
+      <p class="step-n">PRINCIPLE 2</p>
+      <h3>Show the whole ledger</h3>
+      <p>Service fees, commissions, concessions, holding costs, and prep — every deduction on both paths, adjustable live. No path is secretly favored.</p>
+    </div>
+    <div class="card principle">
+      <p class="step-n">PRINCIPLE 3</p>
+      <h3>Quality over raw volume</h3>
+      <p>A seller who has seen their numbers and still raises a hand is a qualified lead. Scoring and follow-up SLAs protect that signal downstream.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Funnel -->
+<section id="funnel" aria-labelledby="funnel-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="funnel-h">Try the funnel</h2>
+      <p>Five steps, contact last. The estimate model is illustrative and the comparable sales are sample data — labeled as such everywhere they appear.</p>
+    </div>
+
+    <div class="card funnel-card">
+      <div class="funnel-head">
+        <div class="funnel-top">
+          <h3>Sell with a clear number</h3>
+          <span class="step-label" id="stepLabel">Step 1 of 5 · Your home</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Funnel progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBar"><i id="progressFill" style="width:20%"></i></div>
+        <ol class="step-dots" id="stepDots">
+          <li class="now">1 · Your home</li>
+          <li>2 · Estimate</li>
+          <li>3 · Compare paths</li>
+          <li>4 · Timeline</li>
+          <li>5 · Contact</li>
+        </ol>
+      </div>
+
+      <div class="funnel-body">
+        <!-- STEP 1 -->
+        <div class="fstep active" data-step="1">
+          <h4 tabindex="-1">Tell us about your home</h4>
+          <p class="lede">No account, no contact details. Just the facts an estimate actually needs.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="addr">Street address <span style="color:var(--muted);font-weight:500">(optional in this prototype)</span></label>
+              <input class="text-in" id="addr" type="text" autocomplete="street-address" placeholder="e.g. 4218 Junius St">
+              <p class="fhelp">In production this powers address autocomplete and public-record prefill. Here it only personalizes your summary.</p>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP code</label>
+              <input class="text-in" id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 75214" value="75214">
+              <p class="fhelp">Sets the local price-per-square-foot baseline in the illustrative model.</p>
+            </div>
+            <div class="field">
+              <span class="flabel" id="bedsL">Bedrooms</span>
+              <div class="chips" role="group" aria-labelledby="bedsL" id="bedsChips"></div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="bathsL">Bathrooms</span>
+              <div class="chips" role="group" aria-labelledby="bathsL" id="bathsChips"></div>
+            </div>
+            <div class="field">
+              <label for="sqft">Living area</label>
+              <div class="range-row">
+                <input type="range" id="sqft" min="600" max="5000" step="50" value="1850" aria-describedby="sqftVal">
+                <span class="range-val num" id="sqftVal">1,850 sq ft</span>
+              </div>
+              <p class="fhelp">Drag to adjust. Size is the single biggest driver of the estimate.</p>
+            </div>
+            <div class="field">
+              <span class="flabel" id="typeL">Home type</span>
+              <div class="chips" role="group" aria-labelledby="typeL" id="typeChips"></div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="condL">Condition</span>
+            <div class="opt-grid" role="group" aria-labelledby="condL" id="condOpts"></div>
+            <p class="fhelp">Be honest — condition moves both the estimate and the prep-cost line on the list path.</p>
+          </div>
+          <p class="err" id="err1" role="alert"></p>
+          <div class="fnav">
+            <span class="hint">Takes about a minute · nothing is sent anywhere in this prototype</span>
+            <span class="spacer"></span>
+            <button class="btn" type="button" data-next="2">See my estimate</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="fstep" data-step="2">
+          <h4 tabindex="-1">Your estimated value range</h4>
+          <p class="lede">A range, not a false-precision single number — with the confidence and the reasoning attached.</p>
+          <div class="est-hero" aria-live="polite">
+            <p class="e-label">ILLUSTRATIVE ESTIMATE · SAMPLE MODEL</p>
+            <div class="est-range num" id="estRange">$0 – $0</div>
+            <p class="est-mid">Midpoint <b class="num" id="estMid">$0</b> · <span id="estPerSqft" class="num">$0/sq ft</span> · <span id="estHomeLine"></span></p>
+            <div class="conf-row">
+              <span class="conf-txt" id="confTxt">Confidence</span>
+              <div class="conf-bar" aria-hidden="true"><i id="confFill" style="width:0%"></i></div>
+              <span class="conf-txt num" id="confPct"></span>
+            </div>
+          </div>
+
+          <h5 style="font-size:15px;margin:22px 0 14px">What moved the number</h5>
+          <div id="factors"></div>
+
+          <details class="how">
+            <summary>How this estimate works</summary>
+            <p>The production model would blend recent comparable sales, public records, and an on-site verification before any binding offer. This prototype uses a transparent, illustrative version so the math can be inspected:</p>
+            <ul>
+              <li><b>Local baseline:</b> a price-per-square-foot figure derived from your ZIP code.</li>
+              <li><b>Size:</b> baseline × living area — the dominant term.</li>
+              <li><b>Condition adjustment:</b> needs-work homes discount; renovated homes premium.</li>
+              <li><b>Bed/bath adjustment:</b> a small correction relative to a typical 3-bed / 2-bath layout.</li>
+              <li><b>Range width:</b> widens when inputs are thin (no address, unusual size) — that is what the confidence meter reflects.</li>
+            </ul>
+            <p>An automated estimate is not an appraisal and not an offer. A binding number requires verification of condition, title, and local market data.</p>
+          </details>
+
+          <h5 style="font-size:15px;margin:22px 0 6px">Comparable sales nearby <span class="sample-tag" style="margin-left:6px">Sample data</span></h5>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 8px">Fictional comps generated around your inputs to show the layout. Production would list real, sourced sales with dates.</p>
+          <table class="comp-table" aria-label="Sample comparable sales">
+            <thead><tr><th>Sample comp</th><th>Sold</th><th>Size</th><th>$/sq ft</th><th>Distance</th></tr></thead>
+            <tbody id="compBody"></tbody>
+          </table>
+
+          <div class="fnav">
+            <button class="btn ghost" type="button" data-back="1">Back</button>
+            <span class="spacer"></span>
+            <button class="btn" type="button" data-next="3">Compare my selling paths</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="fstep" data-step="3">
+          <h4 tabindex="-1">Two paths. One honest ledger.</h4>
+          <p class="lede">Instant offers trade price for certainty and speed. Listing usually nets more and takes longer. Adjust the assumptions — the net updates live, and neither path hides its fees.</p>
+
+          <div class="paths">
+            <div class="path" id="pathInstant">
+              <div class="path-head">
+                <h5>Instant offer</h5>
+                <span class="tag teal">Close in 14–30 days</span>
+              </div>
+              <p class="p-sub">A cash buyer purchases as-is. No showings, no repairs, flexible close date.</p>
+              <p class="net-label">ESTIMATED NET TO YOU</p>
+              <div class="net-val num" id="netInstant">$0</div>
+              <p class="net-range" id="netInstantRange"></p>
+              <ul class="ledger" id="ledgerInstant"></ul>
+              <div class="path-facts">
+                <span class="tag green">No showings</span>
+                <span class="tag green">As-is, no repairs</span>
+                <span class="tag amber">Below market price</span>
+              </div>
+              <button class="btn ghost pick" type="button" id="pickInstant" aria-pressed="false">I lean instant offer</button>
+            </div>
+
+            <div class="path" id="pathList">
+              <div class="path-head">
+                <h5>List with an agent</h5>
+                <span class="tag blue">Typically 45–75 days</span>
+              </div>
+              <p class="p-sub">Open-market sale with a local agent. Higher expected price, more time and uncertainty.</p>
+              <p class="net-label">ESTIMATED NET TO YOU</p>
+              <div class="net-val num" id="netList">$0</div>
+              <p class="net-range" id="netListRange"></p>
+              <ul class="ledger" id="ledgerList"></ul>
+              <div class="path-facts">
+                <span class="tag green">Highest expected price</span>
+                <span class="tag amber">Showings &amp; prep</span>
+                <span class="tag amber">Sale not guaranteed</span>
+              </div>
+              <button class="btn ghost pick" type="button" id="pickList" aria-pressed="false">I lean list with agent</button>
+            </div>
+          </div>
+
+          <div class="diff-callout" aria-live="polite">
+            <div>
+              <p style="margin:0" id="diffText"></p>
+            </div>
+          </div>
+
+          <div class="assumptions">
+            <h5>Adjust the assumptions</h5>
+            <p class="sub">Every slider is a real negotiation or market variable. Defaults are labeled starting points, not promises.</p>
+            <div class="grid2">
+              <div class="field">
+                <label for="mortgage">Mortgage payoff remaining <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+                <div class="money-in"><span>$</span><input id="mortgage" type="text" inputmode="numeric" placeholder="0" aria-describedby="mortgageHelp"></div>
+                <p class="fhelp" id="mortgageHelp">Subtracted from both paths equally, so it never changes which path wins — it shows your true walk-away.</p>
+              </div>
+              <div class="field">
+                <label for="commission">Agent commission (list path)</label>
+                <div class="range-row">
+                  <input type="range" id="commission" min="4" max="6.5" step="0.25" value="5.5">
+                  <span class="range-val num" id="commissionVal">5.5%</span>
+                </div>
+                <p class="fhelp">Negotiable. Split between listing and buyer&rsquo;s agents in most markets.</p>
+              </div>
+              <div class="field">
+                <label for="serviceFee">Instant-offer service fee</label>
+                <div class="range-row">
+                  <input type="range" id="serviceFee" min="3" max="8" step="0.5" value="5">
+                  <span class="range-val num" id="serviceFeeVal">5%</span>
+                </div>
+                <p class="fhelp">Charged by the cash buyer on top of the below-market offer price. Shown, never buried.</p>
+              </div>
+              <div class="field">
+                <label for="holdMonths">Months to sell &amp; close (list path)</label>
+                <div class="range-row">
+                  <input type="range" id="holdMonths" min="1" max="8" step="1" value="3">
+                  <span class="range-val num" id="holdVal">3 mo</span>
+                </div>
+                <p class="fhelp">Holding cost estimated at <span class="num" id="holdPerMo">$0</span>/mo (mortgage, tax, insurance, upkeep).</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="disclaimer">Illustrative comparison only. Instant-offer pricing, fees, commissions, concessions, and timelines vary by buyer, agent, property, and market. This is not an offer, an appraisal, or financial advice.</p>
+
+          <div class="fnav">
+            <button class="btn ghost" type="button" data-back="2">Back</button>
+            <span class="hint" id="pathHint">Pick a lean, or continue undecided — both stay open.</span>
+            <span class="spacer"></span>
+            <button class="btn" type="button" data-next="4">Continue</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="fstep" data-step="4">
+          <h4 tabindex="-1">When are you thinking of selling?</h4>
+          <p class="lede">Timeline is the strongest signal of intent — and it decides how fast a human should follow up. There is no wrong answer; &ldquo;just exploring&rdquo; gets a lighter touch.</p>
+          <div class="field">
+            <span class="flabel" id="tlL">Timeline</span>
+            <div class="opt-grid" role="group" aria-labelledby="tlL" id="tlOpts"></div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="reasonL">What&rsquo;s prompting the move? <span style="color:var(--muted);font-weight:500">(optional)</span></span>
+            <div class="chips" role="group" aria-labelledby="reasonL" id="reasonChips"></div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="agentL">Already working with an agent?</span>
+            <div class="chips" role="group" aria-labelledby="agentL" id="agentChips"></div>
+            <p class="fhelp">If yes, we route around your existing relationship instead of competing with it.</p>
+          </div>
+          <p class="err" id="err4" role="alert"></p>
+          <div class="fnav">
+            <button class="btn ghost" type="button" data-back="3">Back</button>
+            <span class="spacer"></span>
+            <button class="btn" type="button" data-next="5">Almost done</button>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="fstep" data-step="5">
+          <h4 tabindex="-1">Where should we send your full breakdown?</h4>
+          <p class="lede">You already have the estimate and both paths. Contact details only unlock the verified next step: a confirmed offer or an agent introduction — your choice, no obligation.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="cname">Full name</label>
+              <input class="text-in" id="cname" type="text" autocomplete="name" placeholder="Jordan Ellis">
+            </div>
+            <div class="field">
+              <label for="cemail">Email</label>
+              <input class="text-in" id="cemail" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="cphone">Phone <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+              <input class="text-in" id="cphone" type="tel" autocomplete="tel" placeholder="(214) 555-0100">
+              <p class="fhelp">Optional. Email-only is a valid choice and still gets the full breakdown.</p>
+            </div>
+            <div class="field">
+              <span class="flabel" id="prefL">Preferred contact</span>
+              <div class="chips" role="group" aria-labelledby="prefL" id="prefChips"></div>
+            </div>
+          </div>
+          <button class="consent" type="button" id="consentBtn" aria-pressed="false">
+            <span class="box" aria-hidden="true" id="consentBox"></span>
+            <span><b>Yes, contact me about selling this home.</b> I agree to be contacted by OfferPath and, if I choose the list path, a local partner agent, by my preferred method. Consent is not a condition of getting the estimate I already received. I can opt out at any time. (Prototype: nothing is sent or stored.)</span>
+          </button>
+          <p class="err" id="err5" role="alert"></p>
+          <div class="fnav">
+            <button class="btn ghost" type="button" data-back="4">Back</button>
+            <span class="hint">No obligation · no listing agreement</span>
+            <span class="spacer"></span>
+            <button class="btn" type="button" id="submitBtn">Send my breakdown</button>
+          </div>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div class="fstep" data-step="6">
+          <div class="confirm-badge" aria-hidden="true">✓</div>
+          <h4 tabindex="-1" id="confirmH">You&rsquo;re on the path — here&rsquo;s what happens next</h4>
+          <p class="lede" id="confirmLede">Prototype confirmation. In production this screen confirms receipt, sets the follow-up expectation, and repeats the numbers so nothing feels like a bait-and-switch.</p>
+          <div class="summary-grid" id="confirmSummary"></div>
+          <ol class="next-steps" id="nextSteps"></ol>
+          <p class="disclaimer" id="confirmRef"></p>
+          <div class="fnav">
+            <button class="btn ghost" type="button" id="restartBtn">Start over</button>
+            <a class="btn ghost" href="#agent">See the agent view of this lead</a>
+            <span class="spacer"></span>
+            <a class="btn" href="#story">Read the product story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agent View -->
+<section id="agent" aria-labelledby="agent-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="agent-h">The other side of the funnel</h2>
+      <p>Value-first only works if the business side can tell a serious seller from a curious one. Flip to the agent view — it scores the lead you are building above, live, as you fill the funnel.</p>
+    </div>
+
+    <div class="card panel">
+      <div class="seg" role="group" aria-label="View toggle">
+        <button type="button" id="viewSeller" aria-pressed="true">Seller view<small>What the homeowner sees</small></button>
+        <button type="button" id="viewAgent" aria-pressed="false">Agent view<small>Lead quality &amp; CRM handoff</small></button>
+      </div>
+
+      <div id="sellerNote" style="margin-top:20px">
+        <div class="callout blue">
+          <span class="ic" aria-hidden="true">i</span>
+          <p><b>Seller view is the funnel above.</b> The seller never sees a score, a grade, or routing logic — they see their numbers, both paths, and a clear next step. Switch to Agent view to see how the same session looks to the acquisitions team.</p>
+        </div>
+      </div>
+
+      <div id="agentPanel" hidden>
+        <div class="split">
+          <div>
+            <div class="score-head">
+              <div class="score-ring" aria-hidden="true">
+                <svg width="118" height="118" viewBox="0 0 118 118">
+                  <circle cx="59" cy="59" r="50" fill="none" stroke="var(--line-soft)" stroke-width="11"/>
+                  <circle id="ringFill" cx="59" cy="59" r="50" fill="none" stroke="var(--blue)" stroke-width="11"
+                    stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
+                </svg>
+                <div class="score-num"><b id="scoreNum">0</b><span>LEAD SCORE</span></div>
+              </div>
+              <div>
+                <p class="grade" id="gradeTxt">Incomplete</p>
+                <p class="grade-sub" id="gradeSub">Finish the funnel above and this panel fills in. Partial sessions still score — that is the point of progressive capture.</p>
+                <p style="margin:12px 0 0"><span class="tag amber" id="routeTag">Not routed yet</span></p>
+              </div>
+            </div>
+            <div id="scoreParts"></div>
+            <p class="disclaimer">Scoring uses only what the seller volunteered in this funnel — timeline, path preference, equity signal, and data completeness. No protected-class data, no neighborhood proxies, no steering. See the compliance note in the product story.</p>
+          </div>
+
+          <div>
+            <h3 style="font-size:17px;margin:0 0 12px">CRM handoff summary</h3>
+            <div class="crm"><dl id="crmDl"></dl></div>
+            <h3 style="font-size:17px;margin:0 0 10px">Follow-up SLA</h3>
+            <div class="sla-row" id="slaRow"></div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 18px" id="slaText"></p>
+            <button class="btn small" type="button" id="copyCrm">Copy handoff summary</button>
+            <span class="copy-note" id="copyNote" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Analytics -->
+<section id="analytics" aria-labelledby="analytics-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="analytics-h">Funnel analytics <span class="sample-tag" style="vertical-align:middle;margin-left:6px">Sample data</span></h2>
+      <p>Illustrative step conversion for a value-first funnel, included to show what the team would watch. These are not measured results — no live traffic exists yet.</p>
+    </div>
+    <div class="split" style="margin-top:0">
+      <div class="card panel">
+        <h3>Step conversion (sample)</h3>
+        <p class="sub">Share of landing sessions reaching each step, with step-to-step conversion.</p>
+        <div class="funnel-bars" id="funnelBars"></div>
+        <p class="disclaimer">Sample data for layout and instrumentation planning. The primary metric is qualified lead rate — contact captured <em>and</em> score ≥ 60 — not raw form completions.</p>
+      </div>
+      <div class="card panel">
+        <h3>Drop-off hypotheses</h3>
+        <p class="sub">What we would investigate first when real data arrives, in priority order.</p>
+        <ul class="hypo">
+          <li><b>Estimate shock.</b> Sellers whose range lands below expectation leave at step 2. Test: show the range with &ldquo;what would move this number&rdquo; levers before the comps.</li>
+          <li><b>Fee surprise on the instant path.</b> The service fee is honest but unfamiliar. Test: lead with net-to-you, keep the ledger one tap below instead of beside it.</li>
+          <li><b>Timeline feels like a commitment.</b> &ldquo;Just exploring&rdquo; may read as a dead end. Test: reassure that exploring gets the report with no calls.</li>
+          <li><b>Phone-field anxiety at contact.</b> Even optional, a phone field signals sales calls. Test: email-first layout with phone revealed only if &ldquo;call me&rdquo; is chosen.</li>
+          <li><b>Address privacy.</b> Some sellers will not type an address before seeing value. The ZIP-only path exists for them; watch its share and estimate-confidence cost.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product Story -->
+<section id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="story-h">Product story</h2>
+      <p>OfferPath evolves Metrovestor from a design concept into a growth product case: funnel strategy, lead-quality economics, experimentation, and the stakeholder trade-offs behind &ldquo;value before contact.&rdquo;</p>
+    </div>
+
+    <div class="story-grid">
+      <div class="card panel full">
+        <h3>The problem</h3>
+        <p class="sub">Two failures that feed each other</p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 12px">A homeowner considering selling has one question — <b style="color:var(--ink)">&ldquo;what would I actually walk away with, and which path gets me there?&rdquo;</b> — and almost every funnel refuses to answer it until they surrender contact details. Sellers who sense a sales trap bounce; sellers who do convert often enter fake phone numbers or have no real intent, so agents burn time on dead leads and follow up slowly on the real ones. Conversion and lead quality suffer from the same root cause: <b style="color:var(--ink)">the funnel asks before it gives</b>.</p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.65;margin:0">OfferPath&rsquo;s bet: give the estimate and an honest two-path comparison first, and the contact step becomes an exchange instead of a toll booth. Fewer, better leads — measured by qualified lead rate, not raw completions.</p>
+      </div>
+
+      <div class="card panel">
+        <h3>Personas &amp; jobs to be done</h3>
+        <p class="sub">One funnel, two customers</p>
+        <div class="persona">
+          <div class="avatar a" aria-hidden="true">M</div>
+          <div>
+            <h4>Maya, 41 — the weighing seller (primary)</h4>
+            <p>Relocating for work in a few months. <b>Job:</b> &ldquo;Help me decide between a fast, certain sale and listing for more — with real net numbers, not list-price fantasies.&rdquo; Fears: leaving money on the table; being hounded by agents before she has decided anything.</p>
+          </div>
+        </div>
+        <div class="persona">
+          <div class="avatar b" aria-hidden="true">D</div>
+          <div>
+            <h4>Devon, 58 — the downsizer (secondary)</h4>
+            <p>Empty nest, low mortgage balance, no deadline. <b>Job:</b> &ldquo;Tell me what the house is worth and what each path costs me, then let me sit with it.&rdquo; Fears: pressure, jargon, and signing something by accident.</p>
+          </div>
+        </div>
+        <div class="persona">
+          <div class="avatar c" aria-hidden="true">R</div>
+          <div>
+            <h4>Renee — acquisitions / partner agent (business side)</h4>
+            <p>Works the lead queue. <b>Job:</b> &ldquo;Show me who is serious, what they were promised, and how fast I need to move — before I dial.&rdquo; Fears: another queue of fake numbers and sellers who feel ambushed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>Stakeholder map &amp; the core trade-off</h3>
+        <p class="sub">Friction vs. quality is a business decision, not a UX preference</p>
+        <table class="data" aria-label="Stakeholders">
+          <thead><tr><th>Stakeholder</th><th>Wants</th><th>Tension</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Stakeholder"><b>Sellers</b></td><td data-l="Wants">Numbers first, no pressure</td><td data-l="Tension">Any early ask reads as a trap</td></tr>
+            <tr><td data-l="Stakeholder"><b>Growth / marketing</b></td><td data-l="Wants">Lead volume for spend efficiency</td><td data-l="Tension">Value-first may cut raw completions</td></tr>
+            <tr><td data-l="Stakeholder"><b>Acquisitions &amp; agents</b></td><td data-l="Wants">Fewer, hotter, well-briefed leads</td><td data-l="Tension">Slow follow-up wastes the quality gain</td></tr>
+            <tr><td data-l="Stakeholder"><b>Compliance / legal</b></td><td data-l="Wants">No steering, clear disclaimers, consent</td><td data-l="Tension">Estimate copy must stay non-promissory</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 0">Resolution: the team is judged on <b style="color:var(--ink)">qualified lead rate and cost per qualified lead</b>, so growth and acquisitions win or lose on the same number. That metric choice is the product decision everything else hangs on.</p>
+      </div>
+
+      <div class="card panel full">
+        <h3>Growth funnel design</h3>
+        <p class="sub">Each step earns the next one</p>
+        <table class="data" aria-label="Growth funnel">
+          <thead><tr><th>Step</th><th>Seller gets</th><th>Business gets</th><th>Design choice</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Step"><b>1 · Home facts</b></td><td data-l="Seller gets">Progress with zero exposure</td><td data-l="Business gets">Property profile, ZIP demand signal</td><td data-l="Design choice">Address optional; ZIP-only path preserved</td></tr>
+            <tr><td data-l="Step"><b>2 · Estimate</b></td><td data-l="Seller gets">Range + confidence + reasoning</td><td data-l="Business gets">Engagement depth; estimate-shock signal</td><td data-l="Design choice">Range, not a point; &ldquo;how it works&rdquo; inline</td></tr>
+            <tr><td data-l="Step"><b>3 · Compare paths</b></td><td data-l="Seller gets">Net-to-you on both paths, fees shown</td><td data-l="Business gets">Path lean; price-sensitivity signal</td><td data-l="Design choice">Adjustable assumptions; no path pre-picked</td></tr>
+            <tr><td data-l="Step"><b>4 · Timeline</b></td><td data-l="Seller gets">A follow-up pace that matches intent</td><td data-l="Business gets">Strongest intent signal for scoring</td><td data-l="Design choice">&ldquo;Exploring&rdquo; is a first-class answer</td></tr>
+            <tr><td data-l="Step"><b>5 · Contact</b></td><td data-l="Seller gets">Verified next step, on their terms</td><td data-l="Business gets">Consented, scored, briefed lead</td><td data-l="Design choice">Phone optional; explicit consent; preference honored</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card panel full">
+        <h3>Experiment plan</h3>
+        <p class="sub">Targets and hypotheses — no results are claimed; nothing has run yet</p>
+        <table class="data" aria-label="A/B experiments">
+          <thead><tr><th>Experiment</th><th>Hypothesis</th><th>Primary metric</th><th>Guardrails</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="Experiment"><b>A · Value-before-contact vs. contact-first</b><br><span style="color:var(--muted)">The flagship test. Control gates the estimate behind contact; treatment is this funnel.</span></td>
+              <td data-l="Hypothesis">Qualified lead rate rises even if raw completions fall, because intent self-selects after seeing numbers.</td>
+              <td data-l="Primary metric"><b>Qualified lead rate</b> (contact + score ≥ 60, per landing session)</td>
+              <td data-l="Guardrails">Lead quality (agent accept rate), complaints / opt-outs, cost per qualified lead</td>
+            </tr>
+            <tr>
+              <td data-l="Experiment"><b>B · Net-first vs. price-first comparison</b></td>
+              <td data-l="Hypothesis">Leading with net-to-you (ledger below) reduces step-3 drop-off vs. leading with headline prices.</td>
+              <td data-l="Primary metric">Step 3 → 4 conversion</td>
+              <td data-l="Guardrails">Path-lean distribution; &ldquo;felt misled&rdquo; survey rate</td>
+            </tr>
+            <tr>
+              <td data-l="Experiment"><b>C · Email-first contact step</b></td>
+              <td data-l="Hypothesis">Revealing the phone field only when &ldquo;call me&rdquo; is chosen lifts contact completion without hurting reachability.</td>
+              <td data-l="Primary metric">Contact-step completion</td>
+              <td data-l="Guardrails">Contactable rate within SLA; fake-contact rate</td>
+            </tr>
+            <tr>
+              <td data-l="Experiment"><b>D · Confidence framing</b></td>
+              <td data-l="Hypothesis">Showing confidence + &ldquo;what would move this number&rdquo; reduces estimate-shock exits at step 2.</td>
+              <td data-l="Primary metric">Step 2 → 3 conversion</td>
+              <td data-l="Guardrails">Downstream dispute rate when verified offer differs</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 0">Sequencing: A first — it validates the strategy. B–D are funnel-local optimizations that only matter if A holds. Each test pre-registers its primary metric and guardrails; a win that degrades lead quality or complaints does not ship.</p>
+      </div>
+
+      <div class="card panel">
+        <h3>Lead scoring rationale</h3>
+        <p class="sub">Transparent, volunteered signals only — 100 points</p>
+        <table class="data" aria-label="Lead scoring">
+          <thead><tr><th>Signal</th><th>Points</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Signal"><b>Timeline</b></td><td data-l="Points">40</td><td data-l="Why">Strongest intent predictor; a 30-day seller and an explorer need different humans at different speeds</td></tr>
+            <tr><td data-l="Signal"><b>Path lean</b></td><td data-l="Points">20</td><td data-l="Why">Choosing a path means the numbers persuaded; undecided is still engaged, just unrouted</td></tr>
+            <tr><td data-l="Signal"><b>Equity signal</b></td><td data-l="Points">20</td><td data-l="Why">Walk-away room predicts whether either path can actually close</td></tr>
+            <tr><td data-l="Signal"><b>Data completeness</b></td><td data-l="Points">20</td><td data-l="Why">Contactable + consented + briefed beats anonymous; phone is a bonus, never a requirement</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 0">Grades route the work: <b style="color:var(--ink)">Hot ≥ 75</b> → 5-minute SLA, senior acquisitions. <b style="color:var(--ink)">Warm 55–74</b> → 1-business-hour SLA. <b style="color:var(--ink)">Nurture &lt; 55</b> → report + monthly value update, no calls unless requested. Weights are starting hypotheses to be re-fit against close rates once real outcomes exist.</p>
+      </div>
+
+      <div class="card panel">
+        <h3>User stories &amp; acceptance criteria</h3>
+        <p class="sub">The three stories the MVP is built against</p>
+        <div class="story">
+          <h4>Value before contact</h4>
+          <p>As a <b>seller</b>, I want my estimate and both path comparisons <b>before</b> giving contact details, so I can decide whether this is worth a conversation.</p>
+          <div class="ac">
+            <p><b>Given</b> I complete home facts, <b>when</b> I reach the estimate, <b>then</b> I see a range, confidence, and reasoning with no contact gate.</p>
+            <p><b>Given</b> I never enter contact details, <b>then</b> nothing about my session is sent to an agent.</p>
+          </div>
+        </div>
+        <div class="story">
+          <h4>Honest comparison</h4>
+          <p>As a <b>seller</b>, I want every fee on both paths shown and adjustable, so the comparison feels like math, not marketing.</p>
+          <div class="ac">
+            <p><b>Given</b> I change commission, service fee, or timeline, <b>then</b> both nets and the difference update immediately.</p>
+            <p><b>Given</b> I enter a mortgage payoff, <b>then</b> it subtracts equally from both paths and never flips the recommendation by itself.</p>
+          </div>
+        </div>
+        <div class="story">
+          <h4>Briefed handoff</h4>
+          <p>As an <b>acquisitions rep</b>, I want the seller&rsquo;s numbers, lean, timeline, and consent in the CRM record, so my first call continues their session instead of restarting it.</p>
+          <div class="ac">
+            <p><b>Given</b> a Hot lead lands, <b>then</b> it routes with a 5-minute SLA and the full handoff summary attached.</p>
+            <p><b>Given</b> the seller chose email-only, <b>then</b> no call task is created.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>MVP scope</h3>
+        <p class="sub">Cut deliberately, not accidentally</p>
+        <div class="inout">
+          <div>
+            <h4 class="in">IN — MVP</h4>
+            <ul class="plain-list">
+              <li>5-step value-first funnel (this demo)</li>
+              <li>Illustrative estimate with range + confidence</li>
+              <li>Two-path net comparison, adjustable assumptions</li>
+              <li>Lead scoring + grade-based routing &amp; SLAs</li>
+              <li>CRM handoff summary; consent capture</li>
+              <li>Funnel instrumentation for experiment A</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="out">OUT — later, on purpose</h4>
+            <ul class="plain-list">
+              <li>Real AVM / MLS comp integration</li>
+              <li>Binding instant offers &amp; e-signing</li>
+              <li>Agent marketplace &amp; matching</li>
+              <li>Saved homes, accounts, price alerts</li>
+              <li>Financing / next-home purchase flow</li>
+              <li>Paid acquisition landing variants</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>Prioritization (RICE, illustrative)</h3>
+        <p class="sub">Scores are planning inputs, not measured impact</p>
+        <table class="data" aria-label="RICE prioritization">
+          <thead><tr><th>Initiative</th><th>RICE</th><th>Call</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Initiative"><b>Value-first funnel + scoring</b></td><td data-l="RICE" class="num">4.2</td><td data-l="Call"><span class="tag green">MVP</span></td></tr>
+            <tr><td data-l="Initiative"><b>Experiment A instrumentation</b></td><td data-l="RICE" class="num">3.8</td><td data-l="Call"><span class="tag green">MVP</span></td></tr>
+            <tr><td data-l="Initiative"><b>CRM two-way sync</b></td><td data-l="RICE" class="num">2.6</td><td data-l="Call"><span class="tag blue">Phase 2</span></td></tr>
+            <tr><td data-l="Initiative"><b>Real AVM + sourced comps</b></td><td data-l="RICE" class="num">2.4</td><td data-l="Call"><span class="tag blue">Phase 2</span></td></tr>
+            <tr><td data-l="Initiative"><b>Agent matching marketplace</b></td><td data-l="RICE" class="num">1.5</td><td data-l="Call"><span class="tag amber">Phase 3</span></td></tr>
+            <tr><td data-l="Initiative"><b>Saved-home price alerts</b></td><td data-l="RICE" class="num">1.1</td><td data-l="Call"><span class="tag amber">Phase 3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card panel full">
+        <h3>Roadmap</h3>
+        <p class="sub">Each phase has an exit gate; the next phase is earned, not scheduled</p>
+        <div class="road">
+          <div class="phase">
+            <span class="tag green">Phase 1 · Prove the exchange</span>
+            <h4>Value-first funnel MVP</h4>
+            <p>This funnel, scoring, routing, and experiment A against a contact-first control in one metro.</p>
+            <p class="gate"><b>Exit gate:</b> qualified lead rate beats control without breaching quality/complaint guardrails.</p>
+          </div>
+          <div class="phase">
+            <span class="tag blue">Phase 2 · Make it real</span>
+            <h4>Verified numbers, synced CRM</h4>
+            <p>Sourced comps and a production AVM, address prefill, two-way CRM sync, SLA alerting, experiments B–D.</p>
+            <p class="gate"><b>Exit gate:</b> estimate-to-verified-offer variance inside the published range for a target share of homes.</p>
+          </div>
+          <div class="phase">
+            <span class="tag violet">Phase 3 · Widen the paths</span>
+            <h4>Agent matching &amp; nurture</h4>
+            <p>Partner-agent matching for list-leaning sellers, explorer nurture with value updates, second-metro expansion.</p>
+            <p class="gate"><b>Exit gate:</b> cost per qualified lead holds as volume scales beyond the launch metro.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>Target metrics</h3>
+        <p class="sub">Targets to validate — not results</p>
+        <table class="data" aria-label="Target metrics">
+          <thead><tr><th>Metric</th><th>Target</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Metric"><b>Qualified lead rate</b></td><td data-l="Target" class="num">≥ 8% of sessions</td><td data-l="Type">Primary</td></tr>
+            <tr><td data-l="Metric"><b>Cost per qualified lead</b></td><td data-l="Target" class="num">−20% vs. contact-first</td><td data-l="Type">Efficiency</td></tr>
+            <tr><td data-l="Metric"><b>Agent accept rate</b></td><td data-l="Target" class="num">≥ 70% of routed leads</td><td data-l="Type">Quality guardrail</td></tr>
+            <tr><td data-l="Metric"><b>Hot-lead SLA adherence</b></td><td data-l="Target" class="num">≥ 90% within 5 min</td><td data-l="Type">Operations</td></tr>
+            <tr><td data-l="Metric"><b>Complaint / opt-out rate</b></td><td data-l="Target" class="num">&lt; 1% of leads</td><td data-l="Type">Trust guardrail</td></tr>
+            <tr><td data-l="Metric"><b>Estimate range accuracy</b></td><td data-l="Target" class="num">Verified offer in range ≥ 80%</td><td data-l="Type">Trust guardrail</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card panel">
+        <h3>Compliance &amp; fair housing</h3>
+        <p class="sub">Non-negotiables, designed in from step 1</p>
+        <ul class="plain-list">
+          <li><b>No steering.</b> Path presentation, ordering, and copy never vary by neighborhood demographics or any protected characteristic. Both paths are always shown with the same prominence.</li>
+          <li><b>Scoring hygiene.</b> Lead score uses only volunteered intent signals (timeline, lean, equity, completeness) — never protected-class data or proxies for it.</li>
+          <li><b>Estimate disclaimer.</b> Ranges are labeled illustrative until verified; copy never promises an offer price. &ldquo;Not an appraisal&rdquo; travels with every number.</li>
+          <li><b>Consent &amp; contact law.</b> Explicit opt-in before any outreach, preferred channel honored, opt-out immediate; call/text programs follow TCPA requirements.</li>
+          <li><b>Existing-agent respect.</b> Sellers already under a listing agreement are routed to their agent, not solicited around them.</li>
+          <li><b>Accessibility.</b> WCAG 2.2 AA target: full keyboard path, visible focus, labeled controls, live regions for updating math, no color-only meaning.</li>
+        </ul>
+      </div>
+
+      <div class="card panel full">
+        <div class="callout amber">
+          <span class="ic" aria-hidden="true">!</span>
+          <p><b>Honest status.</b> OfferPath is a working prototype with an illustrative estimate model and sample comparable sales. No live traffic, A/B test, or customer result exists yet — every metric on this page is a labeled sample or a target. The production repo, <b>offerpath-home-selling</b>, is planned; no URL is claimed until it exists.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <p><b>OfferPath</b> — flagship #4 of five, evolving Metrovestor into a growth product case.</p>
+      <p>Built by <b>Ayodeji Taiwo</b>, Product Owner &amp; Product Manager | Design-Led, Dallas, TX. Estimate model is illustrative; comparable sales and funnel analytics are sample data; metrics are targets, not results.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/taiwoayodeji" target="_blank" rel="noopener">GitHub — taiwoayodeji</a>
+      <a href="#funnel">Estimate funnel</a>
+      <a href="#agent">Agent view</a>
+      <a href="#story">Product story</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
