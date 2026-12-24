@@ -3,7 +3,7 @@
 See what you'd net on each selling path — instant offer vs listing
 with an agent — before anyone asks for your phone number.
 
-[Live demo](https://taiwoayodeji.github.io/Offerpath-Home-Selling/) · [Portfolio case study](https://muse.ai/s/portfolio-website-xpxx6xhxxnqxdbzxl/9QwUp22UAIGxINuoy-nEdXB322obtsU27erAl9Q9TOc)
+[Live demo](https://taiwoayodeji.github.io/Offerpath-Home-Selling/) · [Portfolio case study](https://taiwoayodeji.github.io/)
 
 ## Problem
 Sellers can't compare net proceeds across paths, and contact-first
