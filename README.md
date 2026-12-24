@@ -3,7 +3,7 @@
 See what you'd net on each selling path — instant offer vs listing
 with an agent — before anyone asks for your phone number.
 
-[Live demo](https://taiwoayodeji.github.io/Offerpath-Home-Selling/) · [Portfolio case study](https://taiwoayodeji.github.io/)
+[Live demo](https://deji-taiwo.github.io/Offerpath-Home-Selling/) · [Portfolio case study](https://deji-taiwo.github.io/)
 
 ## Problem
 Sellers can't compare net proceeds across paths, and contact-first
@@ -30,4 +30,4 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server
 ```
 
-Built by Ayodeji Taiwo — Product Owner & Product Manager | Design-Led.
+Built by Deji Taiwo — Product Owner & Product Manager | Design-Led.
