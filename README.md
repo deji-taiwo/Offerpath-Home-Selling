@@ -30,4 +30,4 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server
 ```
 
-Built by Deji Taiwo — Product Owner & Product Manager | Design-Led.
+Built by Deji Taiwo — Product Designer & Design-Led Product Manager.
