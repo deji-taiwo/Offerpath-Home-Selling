@@ -3,7 +3,7 @@
 See what you'd net on each selling path — instant offer vs listing
 with an agent — before anyone asks for your phone number.
 
-[Live demo](https://muse.ai/s/offerpath-qx06xhxwxkz9f5m/xCz1-CucBICBsQOB8wQhbfihCkNTfeQmggJL8E0o4X4) · [Portfolio case study](https://muse.ai/s/portfolio-website-xpxx6xhxxnqxdbzxl/9QwUp22UAIGxINuoy-nEdXB322obtsU27erAl9Q9TOc)
+[Live demo](https://taiwoayodeji.github.io/Offerpath-Home-Selling/) · [Portfolio case study](https://muse.ai/s/portfolio-website-xpxx6xhxxnqxdbzxl/9QwUp22UAIGxINuoy-nEdXB322obtsU27erAl9Q9TOc)
 
 ## Problem
 Sellers can't compare net proceeds across paths, and contact-first
@@ -22,5 +22,12 @@ funnels destroy conversion and lead quality.
 ## Experiment plan
 Value-before-contact vs contact-first; primary metric qualified
 lead rate, guardrails on lead quality and complaints.
+
+## Run locally
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server
+```
 
 Built by Ayodeji Taiwo — Product Owner & Product Manager | Design-Led.
